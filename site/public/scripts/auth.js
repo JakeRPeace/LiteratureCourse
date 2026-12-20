@@ -13,6 +13,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
   const GUEST_EMAIL = "guest@literaturecourse.com";
   const GUEST_PASS = "LiteratureGuest2024!";
+  const autoGuest = new URLSearchParams(window.location.search).get("guest") === "1";
+  let guestAttempted = false;
 
   const setError = (message) => {
     errorBox.textContent = message || "";
@@ -26,6 +28,31 @@ window.addEventListener("DOMContentLoaded", () => {
         .delete()
         .eq("user_id", user.id);
       if (error) console.error("Failed to wipe guest data:", error);
+    }
+  };
+
+  const signInAsGuest = async () => {
+    setError("");
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: GUEST_EMAIL,
+        password: GUEST_PASS
+      });
+      if (error) {
+        // Fallback: try signup if signin fails (account might not exist yet)
+        const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
+          email: GUEST_EMAIL,
+          password: GUEST_PASS
+        });
+
+        if (signUpError) {
+          setError("Guest mode unavailable. Please try again later.");
+        } else if (signUpData.user && !signUpData.session) {
+          setError("Guest account created. Please verify email before logging in.");
+        }
+      }
+    } catch (_err) {
+      setError("Guest mode unavailable. Please try again later.");
     }
   };
 
@@ -47,6 +74,12 @@ window.addEventListener("DOMContentLoaded", () => {
   const refreshSession = async () => {
     const session = await getSession();
     setState(session);
+
+    if (!session && autoGuest && !guestAttempted) {
+      guestAttempted = true;
+      await signInAsGuest();
+      return;
+    }
 
     // Auto-wipe guest data on a fresh session start to simulate 24h reset
     if (session?.user?.email === GUEST_EMAIL) {
@@ -73,23 +106,7 @@ window.addEventListener("DOMContentLoaded", () => {
     setError("");
 
     if (action === "guest") {
-      const { error } = await supabase.auth.signInWithPassword({
-        email: GUEST_EMAIL,
-        password: GUEST_PASS
-      });
-      if (error) {
-        // Fallback: try signup if signin fails (account might not exist yet)
-        const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
-          email: GUEST_EMAIL,
-          password: GUEST_PASS
-        });
-
-        if (signUpError) {
-          setError("Guest mode unavailable. Please try again later.");
-        } else if (signUpData.user && !signUpData.session) {
-          setError("Guest account created. Please verify email before logging in.");
-        }
-      }
+      await signInAsGuest();
       return;
     }
 
