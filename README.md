@@ -20,16 +20,6 @@
 </p>
 <p align="center"><em>Pick a cover to open a guide.</em></p>
 
-## Read along with *Piranesi*
-
-In Susanna Clarke’s *Piranesi*, a man knows the tides of his enormous house better than he knows his own past. **What happens when the most reliable witness is a stranger to himself?**
-
-Bring your own copy. Start with the first guide and save the analysis for after the ending.
-
-1. **Before you start** · [Pre-reading guide](120-129%20Great%20Literature%20112%20-%20Modern%20Fantasy/121%20Books/121.06%20Piranesi%20-%20Susanna%20Clarke/01%20Pre-Reading%20Guide.md)<br>Sketch the halls as the narrator describes them.
-2. **As you read** · [Chapter notes](120-129%20Great%20Literature%20112%20-%20Modern%20Fantasy/121%20Books/121.06%20Piranesi%20-%20Susanna%20Clarke/02%20Chapter-by-Chapter%20Notes.md)<br>Mark the first time a journal entry makes you doubt an earlier one.
-3. **After the last page** · [Post-reading analysis](120-129%20Great%20Literature%20112%20-%20Modern%20Fantasy/121%20Books/121.06%20Piranesi%20-%20Susanna%20Clarke/03%20Post-Reading%20Analysis.md)<br>Revisit your map. Would you call this place a prison, a home, or both?
-
 ## Find a course
 
 Each link opens a syllabus. Start anywhere, or use the [master index](00-09%20Templates%20and%20Resources/00%20System%20Management/00.00%20Master%20Index.md) to find a particular author or book.
@@ -84,7 +74,7 @@ Set the Vercel root to `site/`. The full `npm run build` pipeline validates cont
 
 ## Add to the collection
 
-Some older guides are still outlines. To fill one in or add a new course, start with the [course creation guide](00-09%20Templates%20and%20Resources/00%20System%20Management/00.01%20Course%20Creation%20Guide.md) and [templates](00-09%20Templates%20and%20Resources/README.md). The folders use Johnny.Decimal numbering. For example, *Piranesi* is book `121.06` in area `120-129`, displayed as course **112**.
+Some older guides are still outlines. To fill one in or add a new course, start with the [course creation guide](00-09%20Templates%20and%20Resources/00%20System%20Management/00.01%20Course%20Creation%20Guide.md) and [templates](00-09%20Templates%20and%20Resources/README.md). The folders use Johnny.Decimal numbering.
 
 Follow the [frontmatter rules](FORMAT.md). When a reading list changes, update the course README, index, syllabus and master index together. Run both checks from `site/`.
 
