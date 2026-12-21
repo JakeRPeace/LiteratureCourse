@@ -84,6 +84,9 @@ npm run test:run
 ```
 
 <p align="center">
+  <a href="https://lit.peaces.lol/"><img src="site/public/library-cat.svg" width="76" alt="Return to the Literature Course Library"></a>
+</p>
+<p align="center">
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="DESIGN.md">Design notes</a> ·
   <a href="LICENSE">MIT license</a>

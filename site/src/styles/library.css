@@ -102,7 +102,7 @@ textarea:focus-visible {
 .mast-inner, .login-wordmark {
   max-width: 1184px;
   margin: auto;
-  padding: 22px 32px;
+  padding: 16px 32px;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -117,10 +117,11 @@ textarea:focus-visible {
   letter-spacing: -0.035em;
 }
 
-.wordmark svg {
+.wordmark img {
   flex: none;
-  color: var(--accent);
-  margin-top: -4px;
+  width: 1.95em;
+  height: auto;
+  margin-top: -0.15em;
 }
 
 .nav-links, .nav-actions, .auth-nav {
@@ -146,6 +147,13 @@ textarea:focus-visible {
 
 /* Course and book menus */
 
+/* Let long menu titles truncate before the wordmark wraps. */
+@media (min-width: 801px) {
+  .mast-inner .wordmark { flex: none; }
+  .nav-actions, .course-switcher { min-width: 0; }
+  .course-switcher summary { max-width: 100%; }
+}
+
 .course-switcher {
   position: relative;
 }
@@ -169,6 +177,8 @@ textarea:focus-visible {
 .course-switcher summary::-webkit-details-marker {
   display: none;
 }
+
+.course-switcher-label, .course-switcher .caret { flex-shrink: 0; }
 
 .course-switcher-label {
   color: var(--ink-soft);
@@ -1700,11 +1710,6 @@ body[data-login-page="true"] .page {
     border-radius: 10px;
     justify-content: space-between;
     overflow: hidden;
-  }
-
-  .course-switcher-label,
-  .course-switcher .caret {
-    flex-shrink: 0;
   }
 
   .course-switcher-title {

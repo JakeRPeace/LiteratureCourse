@@ -81,7 +81,7 @@ The visual reference is a contemporary literary catalogue. Use a warm canvas, da
 
 ## Home and navigation
 
-The open-book mark links home. The navigation goes directly to To be read and Courses. Setup and deployment links live in the footer.
+The sleeping cat on a stack of books links home. Use the compact `site/public/library-cat.svg` for the wordmark and icons. Reserve the wide illustration in `LibraryArt.astro` for the empty shelf and sign-in page. The navigation goes directly to To be read and Courses. Setup and deployment links live in the footer.
 
 To be read comes first. The empty list pairs a short invitation with an illustration. Once there are books, give that space to the ordered list. Show Continue reading only when a reader has work in progress or needs to see a loading error. Each course keeps its own reading order and links to its materials.
 

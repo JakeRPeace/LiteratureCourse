@@ -35,7 +35,7 @@ Courses and books are authored as markdown in this repository, validated, and sy
 
 ## Brand Commitments
 
-The name is Literature Course Library. The owner asked that the interface feel warm, as if you are in your favorite library or an independent bookstore. That warmth is binding. The open-book wordmark is in `site/src/components/Wordmark.astro`.
+The name is Literature Course Library. The owner asked that the interface feel warm, as if you are in your favorite library or an independent bookstore. That warmth is binding. The sleeping cat wordmark is in `site/src/components/Wordmark.astro`.
 
 ## Evidence on Hand
 
