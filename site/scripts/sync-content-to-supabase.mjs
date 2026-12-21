@@ -1,3 +1,4 @@
+import { courseDirRe, managementDirRe, categoryDirRe, bookDirRe, catalogBookId } from "../src/lib/course-paths.js";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -134,11 +135,11 @@ function extractExcerpt(contents, maxLength = 220) {
 }
 
 function courseTitleFromId(courseId) {
-  return courseId.replace(/^\d{2}-\d{2}\s+/, "");
+  return courseId.replace(courseDirRe, "");
 }
 
 function bookTitleFromDir(bookDirName) {
-  return bookDirName.replace(/^\d{2}\.\d{2}\s+/, "");
+  return bookDirName.replace(bookDirRe, "");
 }
 
 function courseTypeFromTitle(title) {
@@ -219,7 +220,7 @@ function buildGuideEntry(bookId, fileName, filePath) {
 }
 
 function buildCategoryEntry(courseId, categoryName) {
-  const match = categoryName.match(/^(\d{2})\s+/);
+  const match = categoryName.match(categoryDirRe);
   return {
     course_id: courseId,
     name: categoryName,
@@ -235,12 +236,13 @@ function buildBookEntry(courseId, categoryName, bookDirName) {
     : "";
   const metadata = metadataContent ? parseFrontmatter(metadataContent).data : {};
   const bookTitle = metadata.book_title || bookTitleFromDir(bookDirName);
-  const slug = slugify(`${courseId}-${bookDirName}`);
+  const bookId = catalogBookId(courseId, bookDirName, metadata);
+  const slug = slugify(bookId);
   const coverEntry = coverLookup[slug];
-  const orderMatch = bookDirName.match(/^(\d{2}\.\d{2})\s+/);
+  const orderMatch = bookDirName.match(bookDirRe);
   const sortOrder = orderMatch ? parseInt(orderMatch[1].replace(".", ""), 10) : null;
   return {
-    book_id: path.posix.join(courseId, bookDirName),
+    book_id: bookId,
     course_id: courseId,
     category: categoryName,
     title: bookTitle,
@@ -262,7 +264,7 @@ const fileChecksums = new Map();
 const manifestItems = new Set();
 
 const courseDirs = listDirectories(repoRoot)
-  .filter((dir) => /^\d{2}-\d{2}\s+/.test(dir.name))
+  .filter((dir) => courseDirRe.test(dir.name))
   .filter((dir) => dir.name !== "00-09 Templates and Resources")
   .map((dir) => dir.name)
   .sort();
@@ -270,12 +272,11 @@ const courseDirs = listDirectories(repoRoot)
 for (const courseId of courseDirs) {
   const coursePath = path.join(repoRoot, courseId);
   manifestItems.add(`dir:${normalizePath(coursePath)}`);
-  const title = courseTitleFromId(courseId);
-  const courseType = courseTypeFromTitle(title);
 
   const readmePath = path.join(coursePath, "README.md");
   const readmeContent = fs.existsSync(readmePath) ? readMarkdown(readmePath) : "";
   const readmeFrontmatter = readmeContent ? parseFrontmatter(readmeContent).data : {};
+  const title = readmeFrontmatter.course_title || courseTitleFromId(courseId);
   const summary =
     readmeFrontmatter.course_summary ||
     readmeFrontmatter.summary ||
@@ -284,7 +285,7 @@ for (const courseId of courseDirs) {
   courses.push({
     course_id: courseId,
     title,
-    course_type: courseType,
+    course_type: courseTypeFromTitle(title),
     summary,
     slug: slugify(courseId),
     status: null,
@@ -293,7 +294,7 @@ for (const courseId of courseDirs) {
   });
 
   const managementDir = listDirectories(coursePath).find((dir) =>
-    /^\d{2}\sManagement$/.test(dir.name)
+    managementDirRe.test(dir.name)
   );
   const managementPath = managementDir
     ? path.join(coursePath, managementDir.name)
@@ -324,15 +325,15 @@ for (const courseId of courseDirs) {
     });
 
   const categories = listDirectories(coursePath)
-    .filter((dir) => /^\d{2}\s+/.test(dir.name))
-    .filter((dir) => !/^\d{2}\sManagement$/.test(dir.name));
+    .filter((dir) => categoryDirRe.test(dir.name))
+    .filter((dir) => !managementDirRe.test(dir.name));
 
   for (const category of categories) {
     manifestItems.add(`dir:${normalizePath(path.join(coursePath, category.name))}`);
     courseCategories.push(buildCategoryEntry(courseId, category.name));
     const categoryPath = path.join(coursePath, category.name);
     const bookDirs = listDirectories(categoryPath)
-      .filter((dir) => /^\d{2}\.\d{2}\s+/.test(dir.name))
+      .filter((dir) => bookDirRe.test(dir.name))
       .map((dir) => dir.name)
       .sort();
 

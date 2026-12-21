@@ -1,10 +1,8 @@
+import { courseDirRe, managementDirRe, categoryDirRe, bookDirRe, catalogBookId } from "../src/lib/course-paths.js";
 import fs from "node:fs";
 import path from "node:path";
 
 const repoRoot = path.resolve(process.cwd(), "..");
-
-const courseDirRe = /^\d{2}-\d{2}\s+/;
-const bookDirRe = /^(\d{2}\.\d{2})\s+/;
 
 const requiredCourseDoc = [
   "type",
@@ -20,6 +18,7 @@ const allowedDocTypes = new Set(["readme", "index", "syllabus"]);
 const allowedGuideTypes = new Set(["pre_reading", "notes", "post_reading"]);
 
 const errors = [];
+const catalogIds = new Set();
 const skipCourseDirs = new Set(["00-09 Templates and Resources"]);
 
 function parseFrontmatter(contents, filePath) {
@@ -97,7 +96,7 @@ function scanCourse(coursePath) {
     if (!entry.isDirectory()) continue;
     const entryPath = path.join(coursePath, entry.name);
 
-    if (/^\d{2}\sManagement$/.test(entry.name)) {
+    if (managementDirRe.test(entry.name)) {
       const docs = fs.readdirSync(entryPath).filter((name) => name.endsWith(".md"));
       for (const doc of docs) {
         const docPath = path.join(entryPath, doc);
@@ -115,7 +114,7 @@ function scanCourse(coursePath) {
       continue;
     }
 
-    if (!/^\d{2}\s+/.test(entry.name)) continue;
+    if (!categoryDirRe.test(entry.name)) continue;
 
     const bookDirs = fs.readdirSync(entryPath, { withFileTypes: true }).filter((d) => d.isDirectory());
     for (const bookDir of bookDirs) {
@@ -135,6 +134,9 @@ function scanCourse(coursePath) {
             errors.push(`${metaPath}: type must be book`);
           }
           validateBookMeta(metaPath, data);
+          const catalogId = catalogBookId(courseName, bookDir.name, data);
+          if (catalogIds.has(catalogId)) errors.push(`${metaPath}: duplicate catalog ID ${catalogId}`);
+          catalogIds.add(catalogId);
           if (data.course_id && data.course_id !== courseId) {
             errors.push(`${metaPath}: course_id does not match folder`);
           }

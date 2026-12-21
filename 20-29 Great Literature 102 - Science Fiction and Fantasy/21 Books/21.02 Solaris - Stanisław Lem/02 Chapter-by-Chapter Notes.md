@@ -5,34 +5,26 @@ book_id: 21.02
 guide_type: notes
 ---
 
-# [Book Title] — Chapter-by-Chapter Notes
+# Solaris — Chapter-by-Chapter Notes
 
-**Use this as you read - important points and questions for each section**
+Pause after each section. The notes below discuss events through the named scene.
 
----
+## Arrival and the empty cabin
 
-## 📖 How to Use This Guide
+Kelvin encounters the aftermath of Gibarian’s death before anyone offers a reliable explanation. Mark the material details he treats as evidence. When does his psychological training become a liability?
 
-- Read each chapter/section of the book, then review the corresponding notes here
-- The notes highlight important plot points, themes, symbols, and questions
-- Use the "Your Notes" sections to write your own observations
+## The first visitor
 
----
+Kelvin tries to dispose of a woman he recognizes. Compare the speed of the launch with the care he takes over subsequent physical tests. Which question has he already answered by acting?
 
-## Part 1: [Section Title]
+## The library and the experiments
 
-### What Happens
-- [Key plot points]
+The catalogues of ocean formations interrupt an urgent domestic drama. Choose one technical name and list what an observer could predict from it. Does classification relieve fear?
 
-### Important Points
-- [Theme/Symbol]
+## The final visit to the ocean
 
-### Questions to Consider
-- [Question]
+Kelvin reaches toward a formation that alters around his hand. Compare this near-touch with the enforced proximity of his visitor. What distance can each party maintain?
 
-### Your Notes
-*Write your observations here:*
+## Reading journal
 
----
-
-*[Template placeholder - populate with granular detail as you read]*
+Keep a page reference, a detail of the prose and one question you would put to the narrator.

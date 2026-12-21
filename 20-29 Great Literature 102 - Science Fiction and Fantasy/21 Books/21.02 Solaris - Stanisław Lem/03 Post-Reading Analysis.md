@@ -5,31 +5,14 @@ book_id: 21.02
 guide_type: post_reading
 ---
 
-# [Book Title] — Post-Reading Analysis
+# Solaris — Post-Reading Analysis
 
-**Read this after you've finished the book - in-depth exploration of themes, symbols, and meanings**
+## The ethics of an inadequate vocabulary
 
----
+Solaristics can distinguish exquisite variations of form while remaining unable to identify a single intention. Kelvin repeats that disciplinary pattern in miniature. He knows the visitor’s bodily anomalies before he can hear her account of what it feels like to depend on him.
 
-## 🎯 Central Question: [The Main Question the Book Explores]
+Her decision to seek her own destruction poses a difficulty for any reading that reduces her to Kelvin’s guilt. She enlists other people and excludes him from deliberation. The ocean’s purposes stay obscure even as the consequences of the scientists’ treatment of one another become painfully legible.
 
-## 🎨 Major Themes - Deep Dive
+## A reading to test
 
-## 🔑 Symbolism - Complete Analysis
-
-## 📚 Literary Analysis
-
-## 💬 Key Quotes - Complete Analysis
-
-## 🎓 Critical Interpretations
-
-## 🤔 Final Questions for Reflection
-
-## 📝 Your Final Thoughts
-
-## 🎯 Connection to the Course
-
----
-
-*Post-Reading Analysis created: 2025-12-25*  
-*For Great Literature 102 - Book [X] of 10*
+Read the last encounter as a renewal of scientific attention, then as an attempt to recover a lost intimacy. Which verbs give the ocean initiative?

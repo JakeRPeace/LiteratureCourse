@@ -5,14 +5,14 @@ book_id: 21.07
 guide_type: post_reading
 ---
 
-# [Book Title] — Post-Reading Analysis
+# Foundation — Post-Reading Analysis
 
-**Read this after you've finished the book - in-depth exploration of themes, symbols, and meanings**
+## History on a timer
 
----
+The gap between episodes does much of psychohistory’s persuasive work. Readers return to find an improvisation transformed into an institution. The intervening failures and rival initiatives have largely fallen beyond the frame. The serial form makes selection look like necessity.
 
-## 🎯 Central Question: [The Main Question the Book Explores]
+Seldon’s recorded appearances heighten the paradox. An audience that knows he cannot hear it nevertheless gathers to be addressed. His authority depends upon an institution capable of keeping an appointment across generations. Prediction quietly assumes the persistence of ritual.
 
----
+## A reading to test
 
-*[Template placeholder]*
+Compare an encyclopedia heading with the dialogue that follows it. Identify a contingency the retrospective account smooths away and explain why the story needs it.

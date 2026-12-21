@@ -1,3 +1,4 @@
+import { compareCourseIds } from "./course-paths.js";
 import { createClient } from "@supabase/supabase-js";
 import { slugify } from "./slug.js";
 
@@ -33,11 +34,11 @@ export async function loadSystemCourses() {
   const { data: courseRows, error: courseError } = await supabase
     .from("courses")
     .select("course_id, title, course_type, summary, slug")
-    .eq("source", "system")
-    .order("course_id");
+    .eq("source", "system");
 
   if (courseError || !courseRows || !courseRows.length) return null;
 
+  courseRows.sort((a, b) => compareCourseIds(a.course_id, b.course_id));
   const courseIds = courseRows.map((course) => course.course_id);
 
   const { data: bookRows, error: bookError } = await supabase

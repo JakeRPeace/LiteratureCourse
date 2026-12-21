@@ -73,6 +73,8 @@ genre: Fiction
 ---
 ```
 
+When moving a published book to a different shelf, preserve its original catalog identity in `catalog_id` (the original course folder and book folder joined with `/`, omitting the category). This keeps links, progress, TBR entries and cover choices intact. Update `course_id` and `book_id` to the new folder numbers.
+
 Optional fields (used for cover lookup or display):
 
 - `published`

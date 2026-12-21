@@ -1,3 +1,4 @@
+import { courseDirRe, managementDirRe, categoryDirRe, bookDirRe, catalogBookId } from "../src/lib/course-paths.js";
 import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
@@ -6,8 +7,6 @@ import { slugify } from "../src/lib/slug.js";
 const repoRoot = path.resolve(process.cwd(), "..");
 const siteRoot = process.cwd();
 
-const courseDirRe = /^\d{2}-\d{2}\s+/;
-const bookDirRe = /^(\d{2}\.\d{2})\s+/;
 const skipCourseDirs = new Set(["00-09 Templates and Resources"]);
 
 const args = process.argv.slice(2);
@@ -59,7 +58,7 @@ function parseFrontmatter(contents, filePath) {
 }
 
 function bookTitleFromDir(bookDirName) {
-  return bookDirName.replace(/^\d{2}\.\d{2}\s+/, "");
+  return bookDirName.replace(bookDirRe, "");
 }
 
 function normalizeIsbn(value) {
@@ -82,8 +81,8 @@ function scanBooks() {
 
     for (const category of categoryEntries) {
       if (!category.isDirectory()) continue;
-      if (/^\d{2}\sManagement$/.test(category.name)) continue;
-      if (!/^\d{2}\s+/.test(category.name)) continue;
+      if (managementDirRe.test(category.name)) continue;
+      if (!categoryDirRe.test(category.name)) continue;
 
       const categoryPath = path.join(coursePath, category.name);
       const bookEntries = fs.readdirSync(categoryPath, { withFileTypes: true });
@@ -103,7 +102,7 @@ function scanBooks() {
         const isbn = normalizeIsbn(data?.isbn || "");
         const openLibraryId = data?.open_library_id?.trim() || "";
         const coverUrl = data?.cover_url?.trim() || "";
-        const slug = slugify(`${courseId}-${bookDirName}`);
+        const slug = slugify(catalogBookId(courseId, bookDirName, data));
 
         books.push({
           courseId,

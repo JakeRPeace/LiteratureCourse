@@ -5,22 +5,26 @@ book_id: 21.05
 guide_type: notes
 ---
 
-# [Book Title] — Chapter-by-Chapter Notes
+# Do Androids Dream of Electric Sheep? — Chapter-by-Chapter Notes
 
-**Use this as you read - important points and questions for each section**
+Pause after each section. The notes below discuss events through the named scene.
 
----
+## The rooftop and the mood organ
 
-## 📖 How to Use This Guide
+The Deckards negotiate feelings through numbered settings. Compare the private labor of choosing a mood with Rick’s public performance of caring for his sheep.
 
-- Read each chapter/section of the book, then review the corresponding notes here
-- The notes highlight important plot points, themes, symbols, and questions
-- Use the "Your Notes" sections to write your own observations
+## Two tests of empathy
 
----
+Rachel at the Rosen Association and Luba Luft at the opera both complicate Rick’s authority to interrogate. Who gets to ask questions, and whose body supplies the evidence?
 
-## Part 1: [Section Title]
+## Isidore and the spider
 
----
+Slow down at the mutilation of the spider. Compare Isidore’s attention to individual legs with the official test’s reliance on response time. Does either form of attention protect the animal?
 
-*[Template placeholder]*
+## The desert and the kitchen
+
+Rick brings home a toad. Notice who discovers its mechanism and who arranges for its care. How does the scale of the action change after the desert vision?
+
+## Reading journal
+
+Keep a page reference, a detail of the prose and one question you would put to the narrator.

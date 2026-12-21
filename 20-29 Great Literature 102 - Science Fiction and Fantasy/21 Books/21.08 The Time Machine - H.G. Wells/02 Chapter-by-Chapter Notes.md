@@ -5,138 +5,26 @@ book_id: 21.08
 guide_type: notes
 ---
 
-# [Book Title] — Chapter-by-Chapter Notes
+# The Time Machine — Chapter-by-Chapter Notes
 
-**Use this as you read - important points and questions for each section**
+Pause after each section. The notes below discuss events through the named scene.
 
----
+## The dinner and the model
 
-## 📖 How to Use This Guide
+A miniature machine disappears before several witnesses. Distinguish the event everyone sees from the inference the host supplies. Who gets to call the demonstration a trick?
 
-- Read each chapter/section of the book, then review the corresponding notes here
-- The notes highlight important plot points, themes, symbols, and questions
-- Use the "Your Notes" sections to write your own observations
-- Don't read ahead in this guide - let it guide you as you read
+## The garden and the pedestal
 
----
+The Traveller briefly imagines a solved social order. The missing machine makes him read architecture differently. What do locks and shafts do to his theory of abundance?
 
-## Chapter 1: [Chapter Title]
+## Below ground and in the museum
 
-### What Happens
-- [Key plot point 1]
-- [Key plot point 2]
-- [Key plot point 3]
-- [Key plot point 4]
+Set the darkness of the wells against the ruined museum. The Traveller arms himself with a remnant of his own civilization. What does the iron bar enable him to stop asking?
 
-### Important Points
+## The fire, the shore and the flowers
 
-**[Category - e.g., Character Introduction or Key Symbol]:**
-- [Point 1]
-- [Point 2]
-- [Point 3]
+After the loss of Weena the scale expands beyond human history. Follow the return from the red sun to the flowers on the table. Which kind of evidence can the frame narrator keep?
 
-**[Category - e.g., Themes or Literary Techniques]:**
-- [Point 1]
-- [Point 2]
+## Reading journal
 
-**Key Symbols/Images:**
-- **[Symbol 1]:** [What it represents]
-- **[Symbol 2]:** [What it represents]
-
-**Character Development:**
-- [How characters are introduced or developed]
-
-### Questions to Consider
-- [Question 1]
-- [Question 2]
-- [Question 3]
-- [Question 4]
-
-### Your Notes
-*Write your observations, questions, and reactions here:*
-
----
-
-## Chapter 2: [Chapter Title]
-
-### What Happens
-- [Key plot point 1]
-- [Key plot point 2]
-- [Key plot point 3]
-
-### Important Points
-
-**[Category]:**
-- [Point 1]
-- [Point 2]
-
-**[Category]:**
-- [Point 1]
-
-**Key Symbols/Images:**
-- **[Symbol]:** [What it represents]
-
-**Character Development:**
-- [How characters develop]
-
-### Questions to Consider
-- [Question 1]
-- [Question 2]
-- [Question 3]
-
-### Your Notes
-*Write your observations, questions, and reactions here:*
-
----
-
-## Chapter 3: [Chapter Title]
-
-### What Happens
-- [Key plot points]
-
-### Important Points
-
-**[Category]:**
-- [Points]
-
-**Key Symbols/Images:**
-- **[Symbol]:** [What it represents]
-
-### Questions to Consider
-- [Questions]
-
-### Your Notes
-*Write your observations, questions, and reactions here:*
-
----
-
-*[Continue this pattern for all chapters. Adjust the level of detail based on the book's complexity and length. For longer books, you might group chapters or focus on key chapters in detail.]*
-
----
-
-## 📝 Overall Reflection (After Reading All Chapters)
-
-### Major Themes
-*What themes did you notice? How did they develop?*
-
-### Character Development
-*How did the main characters change (or not change) throughout the story?*
-
-### Symbolism
-*What symbols stood out to you? How did they work together?*
-
-### Writing Style
-*How did the author's style affect your reading experience?*
-
-### Your Response
-*What was your emotional response to the story? What will you remember?*
-
----
-
-**Next Step:** After finishing the book, read the "03 Post-Reading Analysis" document for an in-depth exploration of the themes, symbols, and meanings.
-
----
-
-*Chapter-by-Chapter Notes created: [Date]*  
-*For Great Literature 101 - Book [X] of 10*
-
+Keep a page reference, a detail of the prose and one question you would put to the narrator.

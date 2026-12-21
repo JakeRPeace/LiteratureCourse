@@ -1,3 +1,4 @@
+import { courseDirRe, managementDirRe, categoryDirRe, bookDirRe, catalogBookId, compareCourseIds } from "./course-paths.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,7 +16,7 @@ function hasCourseDirs(targetPath) {
   try {
     return fs
       .readdirSync(targetPath, { withFileTypes: true })
-      .some((entry) => entry.isDirectory() && /^\d{2}-\d{2}\s+/.test(entry.name));
+      .some((entry) => entry.isDirectory() && courseDirRe.test(entry.name));
   } catch (error) {
     return false;
   }
@@ -151,11 +152,11 @@ function listMarkdownFiles(targetPath) {
 }
 
 function courseTitleFromId(courseId) {
-  return courseId.replace(/^\d{2}-\d{2}\s+/, "");
+  return courseId.replace(courseDirRe, "");
 }
 
 function bookTitleFromDir(bookDirName) {
-  return bookDirName.replace(/^\d{2}\.\d{2}\s+/, "");
+  return bookDirName.replace(bookDirRe, "");
 }
 
 let cachedCourses = null;
@@ -164,15 +165,15 @@ export function getCourses() {
   if (cachedCourses) return cachedCourses;
 
   const courseDirs = listDirectories(projectRoot)
-    .filter((dir) => /^\d{2}-\d{2}\s+/.test(dir.name))
+    .filter((dir) => courseDirRe.test(dir.name))
     .filter((dir) => dir.name !== "00-09 Templates and Resources")
     .map((dir) => dir.name)
-    .sort();
+    .sort(compareCourseIds);
 
   cachedCourses = courseDirs.map((courseId) => {
     const coursePath = path.join(projectRoot, courseId);
     const managementDir = listDirectories(coursePath).find((dir) =>
-      /^\d{2}\sManagement$/.test(dir.name)
+      managementDirRe.test(dir.name)
     );
     const managementPath = managementDir
       ? path.join(coursePath, managementDir.name)
@@ -193,13 +194,13 @@ export function getCourses() {
     }
 
     const categories = listDirectories(coursePath)
-      .filter((dir) => /^\d{2}\s+/.test(dir.name))
-      .filter((dir) => !/^\d{2}\sManagement$/.test(dir.name));
+      .filter((dir) => categoryDirRe.test(dir.name))
+      .filter((dir) => !managementDirRe.test(dir.name));
 
     const books = categories.flatMap((category) => {
       const categoryPath = path.join(coursePath, category.name);
       const bookDirs = listDirectories(categoryPath)
-        .filter((dir) => /^\d{2}\.\d{2}\s+/.test(dir.name))
+        .filter((dir) => bookDirRe.test(dir.name))
         .map((dir) => dir.name)
         .sort();
 
@@ -210,7 +211,8 @@ export function getCourses() {
           ? getMarkdownModule(metadataPath)
           : null;
         const metadata = metadataModule?.frontmatter || {};
-        const slug = slugify(`${courseId}-${bookDirName}`);
+        const id = catalogBookId(courseId, bookDirName, metadata);
+        const slug = slugify(id);
         const coverEntry = coverLookup[slug];
         const guides = listMarkdownFiles(bookPath)
           .map((entry) => entry.name)
@@ -244,7 +246,7 @@ export function getCourses() {
           });
 
         return {
-          id: path.join(courseId, bookDirName),
+          id,
           courseId,
           courseSlug: slugify(courseId),
           category: category.name,
@@ -282,7 +284,7 @@ export function getCourses() {
 
     return {
       id: courseId,
-      title: courseTitleFromId(courseId),
+      title: readmeFrontmatter.course_title || courseTitleFromId(courseId),
       slug: slugify(courseId),
       path: coursePath,
       syllabus: syllabus ? { filePath: syllabus, module: getMarkdownModule(syllabus) } : null,
