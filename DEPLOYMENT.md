@@ -14,9 +14,11 @@ You will use these in `.env` locally and in Vercel environment variables:
 - `PUBLIC_SUPABASE_URL`
 - `PUBLIC_SUPABASE_ANON_KEY`
 
-### To be read
+### To be read and cover choices
 
-For existing installations, apply the `tbr_shelves` section at the end of `site/supabase/schema.sql` to sync each reader’s list and reading order. Until that table exists, the list stays in the current browser. The first browser to connect with a saved list imports it if the account has no remote list. Guest lists always stay in the browser.
+For existing installations, apply the `tbr_shelves` section of `site/supabase/schema.sql` to sync each reader’s list and reading order. Until that table exists, the list stays in the current browser. The first browser to connect with a saved list imports it if the account has no remote list. Guest lists always stay in the browser.
+
+Apply the `book_cover_preferences` section of `site/supabase/schema.sql` for per-book cover sync. Existing browser selections import when the account has no choice for that book. Selecting AI saves an explicit reset. Guests keep their choices locally.
 
 Title search uses Open Library through the authenticated `/api/book-search` route. It requires no additional API key.
 

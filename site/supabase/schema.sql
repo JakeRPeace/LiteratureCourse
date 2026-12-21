@@ -534,3 +534,20 @@ create policy "tbr_shelves_own" on public.tbr_shelves
   for all to authenticated
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
+
+-- External TBR works also have preferences, so book_id is not a catalog FK.
+-- Keep explicit AI choices (null) to prevent stale browser imports.
+create table if not exists public.book_cover_preferences (
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  book_id text not null check (length(book_id) > 0),
+  cover_url text check (cover_url like '/covers/%' or cover_url like 'https://covers.openlibrary.org/b/%'),
+  primary key (user_id, book_id)
+);
+
+alter table public.book_cover_preferences enable row level security;
+grant select, insert, update on public.book_cover_preferences to authenticated;
+drop policy if exists "book_cover_preferences_own" on public.book_cover_preferences;
+create policy "book_cover_preferences_own" on public.book_cover_preferences
+  for all to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);

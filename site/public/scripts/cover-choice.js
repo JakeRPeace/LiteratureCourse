@@ -1,3 +1,5 @@
+import { supabase } from "./supabase.js";
+import { coverStore, isCoverUrl } from "./cover-store.js";
 import { onSessionChange } from "./session-store.js";
 
 let session;
@@ -5,17 +7,10 @@ const picker = document.querySelector("[data-cover-picker]");
 const widget = document.querySelector("[data-book-status]");
 const message = picker?.querySelector("[role=status]");
 
-function key(id) {
-  return `book-cover:${session.user.id}:${id}`;
-}
-
+const syncWarning = "Cover sync paused. We’ll retry when you reconnect or return.";
+let preferences;
 function savedUrl(id) {
-  if (!session || !id) return "";
-  try {
-    return localStorage.getItem(key(id)) || "";
-  } catch {
-    return "";
-  }
+  return preferences?.get(id) || "";
 }
 
 // Both server-rendered tiles and client-built books start with the illustration.
@@ -60,7 +55,7 @@ function refresh() {
 }
 
 async function libraryUrl({ bookId, title, author, cover }, signal) {
-  if (cover?.startsWith("/covers/") || cover?.startsWith("https://covers.openlibrary.org/")) {
+  if (isCoverUrl(cover)) {
     return cover;
   }
   const response = await fetch("/api/book-covers", {
@@ -89,7 +84,7 @@ picker?.addEventListener("click", async (event) => {
     try {
       url = await libraryUrl(widget.dataset, controller.signal);
       if (controller.signal.aborted) return;
-      if (!url) {
+      if (!isCoverUrl(url)) {
         message.textContent = "No Open Library cover found for this book.";
         return;
       }
@@ -105,23 +100,48 @@ picker?.addEventListener("click", async (event) => {
   if (controller.signal.aborted) return;
   message.textContent = "";
   try {
-    if (url) localStorage.setItem(key(id), url);
-    else localStorage.removeItem(key(id));
+    const saved = preferences.save(id, url);
     refresh();
+    await saved;
   } catch {
-    message.textContent = "This browser couldn’t save your cover choice.";
+    if (controller.signal.aborted) return;
+    message.textContent = preferences.localOnly
+      ? "This browser couldn’t save your cover choice."
+      : syncWarning;
   }
 });
 
+async function sync() {
+  const store = preferences;
+  if (!store) return;
+  try {
+    await store.sync();
+    if (preferences !== store) return;
+    if (message?.textContent === syncWarning) message.textContent = "";
+    refresh();
+  } catch {
+    // Keep the cached cover visible and retry on reconnect or return.
+  }
+}
+
 onSessionChange((next) => {
-  if (session?.user.id !== next?.user.id) pending?.abort();
+  const changed = session?.user.id !== next?.user.id;
   session = next;
+  if (!changed) return;
+  pending?.abort();
+  if (message) message.textContent = "";
+  preferences = session && coverStore(supabase, session.user);
   refresh();
+  void sync();
 });
 window.addEventListener("book-status-updated", refresh);
+window.addEventListener("online", sync);
+window.addEventListener("focus", sync);
 window.addEventListener("pageshow", (event) => {
-  if (event.persisted) refresh();
+  if (event.persisted) void sync();
 });
 window.addEventListener("storage", (event) => {
-  if (event.key?.startsWith("book-cover:")) refresh();
+  if (!session || !event.key?.startsWith(`book-cover:${session.user.id}:`)) return;
+  preferences = coverStore(supabase, session.user);
+  refresh();
 });

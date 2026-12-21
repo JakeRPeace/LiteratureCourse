@@ -88,7 +88,7 @@ To be read comes first. The empty list pairs a short invitation with an illustra
 ## Books and controls
 
 - Use a 2:3 cover with the full title and author below. A book link and its bookmark button are separate controls.
-- Default to an illustrated jacket. `site/public/scripts/book-look.js` selects a palette and a print from `site/public/jackets.svg` using the title and author. The AI and Open Library buttons on the details page set the reader’s choice for that book in this browser. Keep the illustration visible while a requested image loads or if it fails.
+- Default to an illustrated jacket. `site/public/scripts/book-look.js` selects a palette and a print from `site/public/jackets.svg` using the title and author. The AI and Open Library buttons on the details page set the reader’s choice for that book across their signed-in devices. Guest choices stay in the browser. Keep the illustration visible while a requested image loads or if it fails.
 - Course books link to their guides. Titles found online open an in-app details page with reading controls and a link back to the TBR.
 - Use the same layout for system and reader-created courses. Keep `BookTile.astro`, `BookCover.astro` and the builders in `book-dom.js` aligned.
 - Rows support swipe, keyboard navigation and paging buttons. On the TBR, show the position, earlier and later controls and removal for each book. Dragging is optional.
