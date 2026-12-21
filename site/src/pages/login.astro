@@ -1,14 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
+import Wordmark from "../components/Wordmark.astro";
+import LibraryArt from "../components/LibraryArt.astro";
 import AuthPanel from "../components/AuthPanel.astro";
 ---
 <Base title="Sign in | Literature Course Library" showNav={false} showAuth={false} loginPage={true}>
-  <a class="login-wordmark" href="/">Literature Course Library</a>
+  <div class="login-wordmark"><Wordmark /></div>
   <section class="login-shell">
     <div class="login-card">
       <div class="login-brand">
-        <h1>Sign in to keep your place.</h1>
-        <p>Progress and scores stay with your account, ready when you come back.</p>
+        <LibraryArt />
+        <h1>Welcome to the library.</h1>
+        <p>Sign in to save your reading list, progress and scores.</p>
       </div>
       <div class="login-panel">
         <AuthPanel />

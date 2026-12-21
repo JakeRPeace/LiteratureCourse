@@ -4,7 +4,6 @@ export const statusLabels = {
   read: "Read"
 };
 
-// Stamp a status on a shelf, a spine, or a book on a ledge.
 export function applyStatus(element, status, labelOverride) {
   element.dataset.status = status;
   const pill = element.querySelector("[data-status-pill]");

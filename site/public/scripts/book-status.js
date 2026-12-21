@@ -6,6 +6,7 @@ function initWidgets() {
   if (!widgets.length) return;
 
   widgets.forEach((root) => {
+    if (!root.dataset.bookId) return;
     root.dataset.statusInit = "true";
     const statusSelect = root.querySelector("[data-status]");
     const scoreInput = root.querySelector("[data-score]");

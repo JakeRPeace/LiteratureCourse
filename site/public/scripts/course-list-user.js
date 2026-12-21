@@ -1,7 +1,7 @@
 import { supabase } from "./supabase.js";
 import { getSession, onSessionChange } from "./session-store.js";
-import { bookLook, faceOutIndex, shelfLooks } from "./book-look.js";
-import { buildFaceOut, buildSpine, buildStatusPill } from "./book-dom.js";
+import { shelfLooks } from "./book-look.js";
+import { buildLedgeBook, buildStatusPill } from "./book-dom.js";
 
 const summaryFallback = "Short course overview available in the syllabus.";
 let loadSequence = 0;
@@ -11,16 +11,6 @@ async function getAuthHeaders() {
   const session = await getSession();
   const token = session?.access_token;
   return token ? { Authorization: `Bearer ${token}` } : {};
-}
-
-function slugify(value) {
-  return value
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/&/g, "and")
-    .replace(/[^a-zA-Z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .toLowerCase();
 }
 
 function clearUserRows(list) {
@@ -60,51 +50,18 @@ function buildCourseRow(course, books) {
   head.append(plate, el("p", "shelf-summary", course.summary || summaryFallback), meta);
 
   const row = el("div", "shelf-books");
-  // One book stands face-out (courses of four or more); the rest spine-out.
-  const faceAt = faceOutIndex(books, course.course_id);
-  const spineBooks = books.filter((_, index) => index !== faceAt);
-  const looks = shelfLooks(spineBooks, { scatter: true });
-  const bookHref = (book) => `/book/user?book_id=${encodeURIComponent(book.book_id)}`;
-  spineBooks.forEach((book, index) => {
-    row.append(
-      buildSpine({
-        id: book.book_id,
-        title: book.title || "Untitled Book",
-        author: book.author || "",
-        coverUrl: book.cover_url || "",
-        href: bookHref(book),
-        look: looks[index],
-        source: "user"
-      })
-    );
+  const looks = shelfLooks(books);
+  books.forEach((book, index) => {
+    row.append(buildLedgeBook({
+      id: book.book_id,
+      title: book.title || "Untitled Book",
+      author: book.author || "",
+      coverUrl: book.cover_url || "",
+      href: `/book/user?book_id=${encodeURIComponent(book.book_id)}`,
+      look: looks[index],
+      source: "user"
+    }));
   });
-
-  const end = el("div", "shelf-end");
-  if (faceAt >= 0) {
-    const face = books[faceAt];
-    end.append(
-      buildFaceOut({
-        id: face.book_id,
-        title: face.title || "Untitled Book",
-        author: face.author || "",
-        coverUrl: face.cover_url || "",
-        href: bookHref(face),
-        look: bookLook(face.title || "Untitled Book", face.author || ""),
-        source: "user"
-      })
-    );
-  }
-
-  const card = el("a", "shelf-card");
-  card.href = courseHref;
-  card.append(
-    el("span", "shelf-card-eyebrow", "Your course"),
-    el("span", "shelf-card-title", "Syllabus & reading order"),
-    el("span", "shelf-card-action", "Open the course")
-  );
-  end.append(card);
-  row.append(end);
-
   shelf.append(head, row);
   return shelf;
 }

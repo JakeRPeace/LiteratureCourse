@@ -5,6 +5,7 @@ import "@fontsource-variable/instrument-sans/wght.css";
 import "@fontsource/courier-prime/latin-400.css";
 import "@fontsource/courier-prime/latin-ext-400.css";
 import "../styles/library.css";
+import Wordmark from "../components/Wordmark.astro";
 const {
   title = "Literature Courses",
   showAuth = true,
@@ -26,7 +27,7 @@ const showSourcePills =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#2c4437" />
+    <meta name="theme-color" content="#faf9f6" />
     <script>
       window.__SUPABASE__ = {
         url: import.meta.env.PUBLIC_SUPABASE_URL,
@@ -43,12 +44,11 @@ const showSourcePills =
     {showNav ? (
       <header class="mast">
         <div class="mast-inner">
-          <a class="wordmark" href="/">Literature Course Library</a>
-          <div class="nav-links">
-            <a href="/">Courses</a>
-            <a class="nav-tool" href="/docs">Docs</a>
-            <a class="nav-tool" href="/deploy">Deploy</a>
-          </div>
+          <Wordmark />
+          <nav class="nav-links" aria-label="Library">
+            <a href="/#tbr">To be read</a>
+            <a href="/#courses">Courses</a>
+          </nav>
           {(courseSwitcher || bookSwitcher) ? (
             <div class="nav-actions">
               {courseSwitcher ? (
@@ -126,15 +126,13 @@ const showSourcePills =
       </header>
     ) : null}
 
-    <div class="page">
+    <main class="page">
       <slot />
-
-    </div>
+    </main>
     {loginPage ? null : (
       <footer class="colophon">
         <div class="colophon-inner">
           <span><strong>Literature Course Library</strong></span>
-          <span>A private shelf for a structured canon.</span>
           <span class="colophon-tools">
             <a href="/docs">Docs</a>
             <a href="/deploy">Deploy</a>
@@ -147,8 +145,8 @@ const showSourcePills =
     {loginPage ? <script type="module" src="/scripts/login-redirect.js"></script> : null}
     <script type="module" src="/scripts/course-switcher-user.js"></script>
     <script type="module" src="/scripts/strip-heading-icons.js"></script>
-    <script type="module" src="/scripts/cover-fallback.js"></script>
+    {authRequired ? <script type="module" src="/scripts/cover-choice.js"></script> : null}
     <script type="module" src="/scripts/shelf.js"></script>
-    <script type="module" src="/scripts/shelf-pull.js"></script>
+    {authRequired ? <script type="module" src="/scripts/tbr.js"></script> : null}
   </body>
 </html>

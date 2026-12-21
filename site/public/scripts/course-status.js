@@ -14,8 +14,6 @@ window.addEventListener("DOMContentLoaded", () => {
 
   widgets.forEach((root) => {
     const label = root.querySelector("[data-course-status-label]");
-    const pill = root.querySelector("[data-status-pill]");
-    const pillLabel = root.querySelector("[data-status-label]");
     const progressFill = root.querySelector("[data-progress-fill]");
     const statsLabel = root.querySelector("[data-status-stats]");
 
@@ -34,9 +32,6 @@ window.addEventListener("DOMContentLoaded", () => {
         }
       }
 
-      if (pill) pill.dataset.status = status;
-      if (pillLabel) pillLabel.textContent = statusLabels[status] || statusLabels.not_started;
-
       if (progressFill) {
         progressFill.style.width = `${progress}%`;
       }
@@ -45,7 +40,7 @@ window.addEventListener("DOMContentLoaded", () => {
         if (status === "signed_out") {
           statsLabel.textContent = "Connect to track progress";
         } else {
-          statsLabel.textContent = `${readCount} of ${total} books completed • ${progress}%`;
+          statsLabel.textContent = `${readCount} of ${total} books completed · ${progress}%`;
         }
       }
     };

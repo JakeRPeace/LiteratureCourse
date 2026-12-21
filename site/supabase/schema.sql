@@ -519,3 +519,18 @@ create policy "book_guides_delete_own"
         and c.owner_id = auth.uid()
     )
   );
+
+-- An ordered snapshot keeps reorders atomic, including books outside the catalog.
+create table if not exists public.tbr_shelves (
+  user_id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+  revision bigint not null default 1,
+  books jsonb not null default '[]'::jsonb check (jsonb_typeof(books) = 'array')
+);
+
+alter table public.tbr_shelves enable row level security;
+grant select, insert, update, delete on public.tbr_shelves to authenticated;
+drop policy if exists "tbr_shelves_own" on public.tbr_shelves;
+create policy "tbr_shelves_own" on public.tbr_shelves
+  for all to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);

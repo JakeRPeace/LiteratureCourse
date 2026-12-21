@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 60">
+  <!-- Eight 100 × 60 prints used as masks for books without cover art. -->
+  <g transform="translate(50 30)">
+    <ellipse rx="43" ry="9" transform="rotate(30)"/>
+    <ellipse rx="43" ry="9" transform="rotate(-30)"/>
+    <ellipse rx="10" ry="30"/>
+  </g>
+  <g transform="translate(100)">
+    <circle cx="65" cy="20" r="17"/>
+    <path id="wave" d="M0 27q10-6 20 0t20 0 20 0 20 0 20 0v5q-10-6-20 0t-20 0-20 0-20 0-20 0Z"/>
+    <use href="#wave" y="9"/><use href="#wave" y="18"/><use href="#wave" y="27"/>
+  </g>
+  <g transform="translate(200)">
+    <path d="M0 60V40L40 0v20L0 60h20L80 0v20L40 60h20l40-40v20L80 60z"/>
+  </g>
+  <g transform="translate(300)">
+    <path d="M0 60V35h9V20h10v40h4V29h10V13h6V7h4l2-7 2 7h4v6h6v47h4V33h8v-9h9v36h4V15h8v25h10v20z"/>
+  </g>
+  <g transform="translate(450 30)" stroke-width="2" fill="none" stroke="black">
+    <circle r="28"/><circle r="23"/><circle r="18"/><circle r="13"/><circle r="8"/>
+    <path d="M-46 0H46M0-30v60"/>
+  </g>
+  <g transform="translate(500)">
+    <path id="leaf" d="M50 60Q10 60 5 23q40 3 45 37Q44 24 70 0q14 35-20 60"/>
+    <path d="M54 60Q85 55 94 24 69 27 54 60M43 29Q44 5 24 0q2 25 19 29"/>
+  </g>
+  <g transform="translate(600)" fill="none" stroke="black" stroke-width="4">
+    <path d="M12 60V42a38 38 0 0 1 76 0v18M20 60V42a30 30 0 0 1 60 0v18M28 60V42a22 22 0 0 1 44 0v18M36 60V42a14 14 0 0 1 28 0v18M44 60V42a6 6 0 0 1 12 0v18"/>
+  </g>
+  <g transform="translate(700)">
+    <path d="M0 31h100v4H0zM8 39h84v4H8zM18 47h64v4H18zM31 55h38v4H31zM23 27a27 27 0 0 1 54 0Z"/>
+  </g>
+</svg>

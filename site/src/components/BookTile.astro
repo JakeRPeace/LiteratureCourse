@@ -1,0 +1,30 @@
+---
+import BookCover from "./BookCover.astro";
+const { book, look, source, current = false } = Astro.props;
+const Tag = current ? "span" : "a";
+---
+<div class="book-tile" id={`book-${book.slug}`}>
+  <Tag
+    class="ledge-book"
+    href={current ? undefined : `/book/${book.slug}`}
+    aria-current={current ? "page" : undefined}
+    data-book-row
+    data-book-id={book.id}
+    data-book-source={source}
+    data-status="not_started"
+    data-title={book.title}
+    data-author={book.author || ""}
+    data-cover={book.coverUrl || ""}
+    style={look.style}
+  >
+    <BookCover title={book.title} author={book.author} bookId={book.id} look={look} />
+    <span class="ledge-label">
+      <span class="ledge-title">{book.title}</span>
+      <span class="ledge-author">{book.author}</span>
+      <span class="status-pill" data-status-pill data-status="not_started">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-status-label>Not started</span>
+      </span>
+    </span>
+  </Tag>
+</div>

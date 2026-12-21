@@ -24,6 +24,7 @@ Courses and books are authored as markdown in this repository, validated, and sy
 
 ## Capabilities and Constraints
 
+- Keep a personal, ordered To be read list using course books and Open Library results. Guest lists stay in the browser.
 - Browse system courses, books, covers, and study guides. User-created courses have parallel pages.
 - Reading status and scores persist in Supabase per signed-in user.
 - Client-side route guard sends unsigned visitors to the login page. Pages are still prerendered.
@@ -34,7 +35,7 @@ Courses and books are authored as markdown in this repository, validated, and sy
 
 ## Brand Commitments
 
-The name is Literature Course Library. The owner asked that the interface feel warm, as if you are in your favorite library or an independent bookstore. That warmth is binding. No logo file is currently in the repo.
+The name is Literature Course Library. The owner asked that the interface feel warm, as if you are in your favorite library or an independent bookstore. That warmth is binding. The open-book wordmark is in `site/src/components/Wordmark.astro`.
 
 ## Evidence on Hand
 
@@ -50,7 +51,7 @@ The name is Literature Course Library. The owner asked that the interface feel w
 - Maintainer machinery (sources, deploy, stack) stays quiet on reader surfaces.
 - A return visit should feel like walking back into the same shop, not reloading a console.
 - Warmth never costs the words: study guides stay readable for a long sitting.
-- Taking a course or book should feel like lifting a volume from a real shelf, then get out of the way.
+- Let readers recognize a book by its cover, title and author, then open it directly.
 
 ## Accessibility & Inclusion
 

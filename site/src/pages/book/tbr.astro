@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import StatusWidget from "../../components/StatusWidget.astro";
+---
+<Base title="To be read | Literature Course Library" authRequired={true}>
+  <section class="stack" data-tbr-detail>
+    <div data-tbr-placeholder>
+      <a class="back-link" href="/#tbr">Back to TBR</a>
+      <p role="status" data-tbr-note>Loading book…</p>
+    </div>
+    <div class="reading-desk" hidden>
+      <div class="book-intro">
+        <a class="back-link" href="/#tbr">Back to TBR</a>
+        <p class="eyebrow" data-publication></p>
+        <h1 class="section-title page-title"></h1>
+        <p class="book-author"></p>
+        <StatusWidget bookId="" />
+      </div>
+    </div>
+    <section data-related hidden>
+      <div class="section-header">
+        <h2 class="section-title">Also on your TBR</h2>
+      </div>
+      <div class="shelf">
+        <div class="shelf-books"></div>
+      </div>
+    </section>
+  </section>
+</Base>

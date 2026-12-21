@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import CourseStatus from "../../components/CourseStatus.astro";
 import { getCourses, getCourseBySlug } from "../../lib/content.js";
-import BookCover from "../../components/BookCover.astro";
+import BookTile from "../../components/BookTile.astro";
 import { shelfLooks } from "../../../public/scripts/book-look.js";
 import { resolveSourceLabel } from "../../lib/source-labels.js";
 import {
@@ -35,7 +35,7 @@ if (!course) {
 const systemBooks = await loadSystemCourseBooks(course.id);
 const courseBooks = systemBooks ?? markdownCourse?.books ?? course.books ?? [];
 const booksSource = systemBooks ? "supabase" : "markdown";
-const booksSourceLabel = resolveSourceLabel(booksSource);
+
 
 const systemDocs = await loadSystemCourseDocs(course.id);
 const docsSource = systemDocs ? "supabase" : "markdown";
@@ -58,7 +58,7 @@ const courseNumber = (course.title.match(/\b(\d{3})\b/) || [])[1] || "";
 >
   <section class="stack">
     <header class="page-head">
-      <a class="back-link" href={`/#course-${course.slug}`}>Back to the shelves</a>
+      <a class="back-link" href={`/#course-${course.slug}`}>Library</a>
       <p class="eyebrow eyebrow-number">{courseNumber ? `Course ${courseNumber}` : "Course"}</p>
       <h1 class="section-title page-title">{displayTitle}</h1>
       {course.summary ? <p class="section-subtitle">{course.summary}</p> : null}
@@ -69,7 +69,7 @@ const courseNumber = (course.title.match(/\b(\d{3})\b/) || [])[1] || "";
     <div class="section-header">
       <div>
         <h2 class="section-title">Course Materials</h2>
-        <p class="section-subtitle">Scan the overview and syllabus before diving in.</p>
+        <p class="section-subtitle">Overview and syllabus</p>
       </div>
     </div>
 
@@ -100,32 +100,12 @@ const courseNumber = (course.title.match(/\b(\d{3})\b/) || [])[1] || "";
     <div class="section-header">
       <div>
         <h2 class="section-title">Books</h2>
-        <p class="section-subtitle">In reading order. Take one down to open its guides.</p>
+        <p class="section-subtitle">In reading order</p>
       </div>
     </div>
     <div class="ledge-wall">
       {courseBooks.map((book, index) => (
-        <a
-          class="ledge-book"
-          id={`book-${book.slug}`}
-          href={`/book/${book.slug}`}
-          data-pick
-          data-book-row
-          data-book-id={book.id}
-          data-status="not_started"
-          data-book-source={booksSource}
-        >
-          <BookCover title={book.title} author={book.author} coverUrl={book.coverUrl} look={looks[index]} />
-          <span class="ledge-label">
-            <span class="ledge-title">{book.title}</span>
-            <span class="ledge-author">{book.author || book.id}</span>
-            <span class="data-source-pill">{booksSourceLabel}</span>
-            <span class="status-pill" data-status-pill data-status="not_started">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span class="status-label" data-status-label>Not started</span>
-            </span>
-          </span>
-        </a>
+        <BookTile book={book} look={looks[index]} source={booksSource} />
       ))}
     </div>
   </section>

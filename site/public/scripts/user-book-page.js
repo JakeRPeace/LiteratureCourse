@@ -1,7 +1,7 @@
 import { supabase } from "./supabase.js";
 import { getSession } from "./session-store.js";
 import { bookLook, shelfLooks } from "./book-look.js";
-import { buildSpine } from "./book-dom.js";
+import { buildLedgeBook } from "./book-dom.js";
 
 function getBookId() {
   const params = new URLSearchParams(window.location.search);
@@ -25,14 +25,7 @@ function updateCover(book) {
   const authorEl = cover.querySelector("[data-cover-author]");
   if (titleEl) titleEl.textContent = title;
   if (authorEl) authorEl.textContent = book.author || "";
-  cover.querySelectorAll("img").forEach((img) => img.remove());
-  if (!book.cover_url) return;
-  const img = document.createElement("img");
-  img.alt = "";
-  img.decoding = "async";
-  img.addEventListener("error", () => img.remove(), { once: true });
-  img.src = book.cover_url;
-  cover.querySelector(".cover-art")?.after(img);
+  cover.dataset.coverId = book.book_id;
 }
 
 function buildGuideCard(bookId, guide) {
@@ -68,7 +61,7 @@ function buildGuideCard(bookId, guide) {
   return card;
 }
 
-// The shelf this book came from, with its slot left empty.
+
 function renderShelf(books, currentId) {
   const wrap = document.querySelector("[data-user-book-shelf]");
   const row = document.querySelector("[data-user-book-shelf-books]");
@@ -81,7 +74,7 @@ function renderShelf(books, currentId) {
   const looks = shelfLooks(books);
   books.forEach((entry, index) => {
     row.append(
-      buildSpine({
+      buildLedgeBook({
         id: entry.book_id,
         title: entry.title || "Untitled Book",
         author: entry.author || "",
@@ -159,6 +152,9 @@ async function loadBookPage() {
   const statusRoot = document.querySelector("[data-book-status]");
   if (statusRoot) {
     statusRoot.dataset.bookId = book.book_id;
+    statusRoot.dataset.title = book.title;
+    statusRoot.dataset.author = book.author || "";
+    statusRoot.dataset.cover = book.cover_url || "";
     window.dispatchEvent(new CustomEvent("book-status-updated"));
   }
 

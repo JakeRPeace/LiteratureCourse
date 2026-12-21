@@ -3,15 +3,12 @@ import { getSession, onSessionChange } from "./session-store.js";
 import { applyStatus } from "./status-ui.js";
 import { buildCover } from "./book-dom.js";
 
-// The home bookcase: stamps every shelf and spine with the reader's status,
-// and lays the books in progress out on the reading table.
-
-const TABLE_LIMIT = 5;
+let loadedStatuses;
 
 function collect() {
   return {
     shelves: Array.from(document.querySelectorAll("[data-course-row]")),
-    books: Array.from(document.querySelectorAll("[data-course-row] [data-book-row]"))
+    books: Array.from(document.querySelectorAll("[data-course-row] [data-book-row], [data-tbr-books] [data-tbr-work]"))
   };
 }
 
@@ -27,50 +24,47 @@ function countLabel(read, total) {
   return `${total} ${total === 1 ? "book" : "books"}`;
 }
 
-function renderTable(spines, message) {
+function renderTable(entries, message) {
   const table = document.querySelector("[data-reading-table]");
   if (!table) return;
   const list = table.querySelector("[data-table-books]");
   const empty = table.querySelector("[data-table-empty]");
   list.replaceChildren();
+  table.hidden = !entries.length && !message;
 
-  if (!spines.length) {
+  if (!entries.length) {
     list.hidden = true;
     empty.hidden = false;
     empty.textContent = message;
     return;
   }
 
-  spines.slice(0, TABLE_LIMIT).forEach((spine) => {
-    const title = spine.dataset.title || "";
-    const author = spine.dataset.author || "";
+  entries.forEach((entry) => {
+    const title = entry.dataset.title || "";
+    const author = entry.dataset.author || "";
     const link = document.createElement("a");
     link.className = "table-book";
-    link.href = spine.href;
+    link.href = entry.href;
     link.setAttribute("aria-label", `Continue ${title}${author ? ` by ${author}` : ""}`);
     link.append(
       buildCover({
+        id: entry.dataset.bookId,
         title,
         author,
-        coverUrl: spine.dataset.cover,
-        look: { style: spine.style.cssText }
+        coverUrl: entry.dataset.cover,
+        look: { style: entry.style.cssText }
       })
     );
+    link.append(title);
     list.append(link);
   });
-
-  if (spines.length > TABLE_LIMIT) {
-    const more = document.createElement("span");
-    more.className = "table-more";
-    more.textContent = `+${spines.length - TABLE_LIMIT} more`;
-    list.append(more);
-  }
 
   list.hidden = false;
   empty.hidden = true;
 }
 
 function render(statusMap) {
+  loadedStatuses = statusMap;
   const { shelves, books } = collect();
 
   books.forEach((book) => {
@@ -78,10 +72,10 @@ function render(statusMap) {
   });
 
   shelves.forEach((shelf) => {
-    const spines = Array.from(shelf.querySelectorAll("[data-book-row]"));
-    const total = Number(shelf.dataset.totalBooks) || spines.length;
-    const read = spines.filter((spine) => spine.dataset.status === "read").length;
-    const inProgress = spines.filter((spine) => spine.dataset.status === "in_progress").length;
+    const entries = Array.from(shelf.querySelectorAll("[data-book-row]"));
+    const total = Number(shelf.dataset.totalBooks) || entries.length;
+    const read = entries.filter((entry) => entry.dataset.status === "read").length;
+    const inProgress = entries.filter((entry) => entry.dataset.status === "in_progress").length;
     applyStatus(shelf, deriveStatus(read, inProgress, total));
     const count = shelf.querySelector("[data-shelf-count]");
     if (count) count.textContent = countLabel(read, total);
@@ -89,11 +83,12 @@ function render(statusMap) {
 
   renderTable(
     books.filter((book) => book.dataset.status === "in_progress"),
-    "Nothing out at the moment. Pull a book from the shelf to start."
+    ""
   );
 }
 
 function renderUnavailable(status, label, message) {
+  loadedStatuses = null;
   const { shelves, books } = collect();
   books.forEach((book) => applyStatus(book, "not_started"));
   shelves.forEach((shelf) => applyStatus(shelf, status, label));
@@ -104,7 +99,7 @@ let loadSequence = 0;
 
 async function loadStatuses() {
   const sequence = ++loadSequence;
-  if (!collect().shelves.length) return;
+  if (!document.querySelector("[data-reading-table]")) return;
 
   const session = await getSession();
   if (sequence !== loadSequence) return;
@@ -135,6 +130,12 @@ window.addEventListener("DOMContentLoaded", () => {
   loadStatuses();
   onSessionChange(() => {
     loadStatuses();
+  });
+  window.addEventListener("tbr-updated", () => {
+    if (loadedStatuses) render(loadedStatuses);
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) loadStatuses();
   });
   window.addEventListener("course-rows-updated", () => {
     loadStatuses();

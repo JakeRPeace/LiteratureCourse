@@ -1,10 +1,22 @@
 ---
-const { bookId, initialStatus = "not_started", initialScore = "" } = Astro.props;
+const { bookId, title, author, cover, initialStatus = "not_started", initialScore = "" } = Astro.props;
 ---
-<div class="library-card" data-book-status data-book-id={bookId}>
+<div class="cover-picker" data-cover-picker hidden>
+  <div role="group" aria-label="Book cover">
+    <span>Cover</span>
+    <button type="button" data-source="ai" aria-pressed="true">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path d="M8 2Q9 9 16 10Q9 11 8 18Q7 11 0 10Q7 9 8 2M16 0Q16.5 3.5 20 4Q16.5 4.5 16 8Q15.5 4.5 12 4Q15.5 3.5 16 0"/>
+      </svg>
+      AI
+    </button>
+    <button type="button" data-source="library" aria-pressed="false">Open Library</button>
+  </div>
+  <span role="status"></span>
+</div>
+<div class="library-card" data-book-status data-book-id={bookId} data-title={title} data-author={author} data-cover={cover}>
   <div class="library-card-head">
-    <span class="library-card-title">Reader's card</span>
-    <span class="library-card-sub">Mark your place, and score it once you finish.</span>
+    <span class="library-card-title">Reading progress</span>
   </div>
   <div class="status-grid">
     <label class="status-field">
